@@ -26,8 +26,10 @@ function Register() {
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/register', formData);
-      
+      //const res = await axios.post('http://localhost:5000/api/register', formData);
+      // Use backticks (`) here as well
+      console.log("My API URL is:", process.env.REACT_APP_API_URL);
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/register`, formData);
       if (res.data.success) {
         // Registration successful, redirect to login
         navigate('/login');

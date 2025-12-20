@@ -25,7 +25,9 @@ function Login() {
     setLoading(true);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/login', formData);
+      //const res = await axios.post('http://localhost:5000/api/login', formData);
+      // Use backticks (`) for template literals to insert the variable
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/login`, formData);
       
       if (res.data.success && res.data.token) {
         // Store token in localStorage
