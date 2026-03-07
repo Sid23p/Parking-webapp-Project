@@ -1,0 +1,1 @@
+console.log("My API URL is:", process.env.REACT_APP_API_URL);
